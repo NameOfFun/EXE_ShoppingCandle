@@ -1,0 +1,312 @@
+﻿@model List<UI_EXE.Models.Category>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Product";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product - Nến Kể</title>
+    <!-- Favicon (bạn đang để ở gốc wwwroot) -->
+    <link rel="icon" type="image/x-icon" href="~/img/Logo1.jpg" asp-append-version="true" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+
+    <!-- Icon Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Libraries Stylesheet (đúng theo cây thư mục bạn có) -->
+    <link href="~/lib/animate/animate.css" rel="stylesheet" />
+    <link href="~/lib/owlcarousel/assets/owl.carousel.css" rel="stylesheet" />
+    <link href="~/lib/tempusdominus/css/tempusdominus-bootstrap-4.css" rel="stylesheet" />
+
+    <!-- Bootstrap CSS (bạn đang để trong wwwroot/style/) -->
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/style/bootstrap.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet của bạn -->
+    <link href="~/css/style.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/style/bootstrap.css.map" />
+</head>
+<!-- THEME COLOR OVERRIDES: đặt sau tất cả CSS -->
+<style>
+    :root {
+        --primary: #FEA116;
+        --primary-rgb: 254,161,22;
+        --bs-primary: #FEA116;
+    }
+
+    /* màu chủ đạo */
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    .bg-primary {
+        background-color: var(--primary) !important;
+    }
+
+    .border-primary {
+        border-color: var(--primary) !important;
+    }
+
+    a {
+        color: var(--primary);
+    }
+
+        a:hover {
+            color: rgba(var(--primary-rgb),.85);
+        }
+
+    /* nút primary */
+    .btn-primary {
+        --bs-btn-bg: var(--primary);
+        --bs-btn-border-color: var(--primary);
+        --bs-btn-hover-bg: #e48f10;
+        --bs-btn-hover-border-color: #e48f10;
+        --bs-btn-active-bg: #cc7f0f;
+        --bs-btn-active-border-color: #cc7f0f;
+    }
+
+    /* navbar links */
+    .navbar-dark .navbar-nav .nav-link {
+        text-decoration: none !important;
+    }
+
+        .navbar-dark .navbar-nav .nav-link.active,
+        .navbar-dark .navbar-nav .nav-link:focus,
+        .navbar-dark .navbar-nav .nav-link:hover {
+            color: var(--primary) !important;
+            text-decoration: none !important;
+            box-shadow: none !important;
+        }
+
+    /* tab pills */
+    .nav-pills .nav-link.active {
+        color: var(--primary) !important;
+        border-bottom: 3px solid var(--primary) !important;
+        border-radius: 0;
+        background: transparent !important;
+    }
+
+    .tab-class .nav-pills .nav-link,
+    .tab-class .nav-pills .nav-link:hover,
+    .tab-class .nav-pills .nav-link:focus,
+    .tab-class .nav-pills .nav-link:active,
+    .tab-class .nav-pills .nav-link:visited,
+    .tab-class .nav-pills .nav-link * {
+        text-decoration: none !important;
+        box-shadow: none !important;
+    }
+
+    /* (tuỳ chọn) breadcrumb không gạch chân */
+    .hero-header .breadcrumb a {
+        text-decoration: none !important;
+    }
+</style>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+
+        <!-- Navbar + Hero -->
+        <div class="container-xxl position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
+                <a asp-controller="Home" asp-action="HomePage" class="navbar-brand d-flex align-items-center p-0">
+                    <img class="img-fluid me-2" src="~/img/Logo1.jpg"
+                         alt=""
+                         style="height:40px; width:40px; border-radius:50%; object-fit:cover;" />
+                    <h1 class="text-primary m-0">Nến Kể</h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0 pe-4">
+                        <a href="/Home/HomePage" class="nav-item nav-link">HOME</a>
+                        <a href="/Home/About" class="nav-item nav-link">ABOUT</a>
+                        <a href="/Home/Product" class="nav-item nav-link active">PRODUCT</a>
+                        <a href="/Home/Contact" class="nav-item nav-link">CONTACT</a>
+                    </div>
+                    <a asp-controller="Home" asp-action="Cart" class="btn btn-primary py-2 px-4">Giỏ Hàng</a>
+                </div>
+            </nav>
+
+            <div class="container-xxl py-5 bg-dark hero-header mb-5">
+                <div class="container text-center my-5 pt-5 pb-4">
+                    <h1 class="display-3 text-white mb-3 animated slideInDown">Product</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center text-uppercase">
+                            <li class="breadcrumb-item"><a href="/Home/HomePage">Home</a></li>
+                            <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Product</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product List -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h5 class="section-title ff-secondary text-center text-primary fw-normal">Bộ Sưu Tập</h5>
+                    <h1 class="mb-5">Most Popular Items</h1>
+                </div>
+                <div class="tab-class text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <ul class="nav nav-pills d-inline-flex justify-content-center border-bottom mb-5">
+                        <li class="nav-item">
+                            <a class="d-flex align-items-center text-start mx-3 ms-0 pb-3 active" data-bs-toggle="pill" href="#tab-1">
+                                <span style="font-size: 2.5rem; display: block;">🏮</span>
+                                <div class="ps-3">
+                                    <small class="text-body">Đêm Rằm</small>
+                                    <h6 class="mt-n1 mb-0">Trung Thu </h6>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="d-flex align-items-center text-start mx-3 pb-3" data-bs-toggle="pill" href="#tab-2">
+                                <span style="font-size: 2.5rem;">🌹</span>
+                                <div class="ps-3">
+                                    <small class="text-body">Nàng&Hoa </small>
+                                    <h6 class="mt-n1 mb-0">Ngày 20/10</h6>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="d-flex align-items-center text-start mx-3 me-0 pb-3" data-bs-toggle="pill" href="#tab-3">
+                                <span style="font-size: 2.5rem;">🎃</span>
+                                <div class="ps-3">
+                                    <small class="text-body">Lễ Hội</small>
+                                    <h6 class="mt-n1 mb-0">Halloween</h6>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        @foreach (var category in Model)
+                        {
+                            var tabId = $"tab-{category.CategoryID}";
+                            <div id="@tabId" class="tab-pane fade show p-0 @(category == Model.First() ? "active" : "")">
+                                <div class="row g-4">
+                                    @if (category.Products != null && category.Products.Any())
+                                    {
+                                        foreach (var product in category.Products)
+                                        {
+                                            <div class="col-lg-6">
+                                                <a asp-controller="Home"
+                                                   asp-action="ProductDetail"
+                                                   asp-route-slug="@product.Slug"
+                                                   class="d-flex align-items-center text-decoration-none">
+                                                    <img class="flex-shrink-0 img-fluid rounded-circle"
+                                                         src="~@product.Image"
+                                                         alt="@product.Name"
+                                                         style="width:80px; height:80px; object-fit:cover;" asp-append-version="true" />
+                                                    <div class="w-100 d-flex flex-column text-start ps-4">
+                                                        <h5 class="d-flex justify-content-between border-bottom pb-2">
+                                                            <span>@product.Name</span>
+                                                            <span class="text-primary">@product.Price.ToString("N0") ₫</span>
+                                                        </h5>
+                                                        <small class="fst-italic">Số lượng còn: @product.StockQuantity</small>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <p class="text-muted">Chưa có sản phẩm nào trong danh mục này.</p>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Footer Start -->
+                    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+                        <div class="container py-5">
+                            <div class="row g-5">
+                                <div class="col-lg-3 col-md-6">
+                                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Company</h4>
+                                    <a class="btn btn-link" href="">Nến Kể</a>
+                                    <a class="btn btn-link" href="">Giới thiệu</a>
+                                    <a class="btn btn-link" href="">Sản phẩm</a>
+                                    <a class="btn btn-link" href="">Chính sách bảo hành</a>
+                                    <a class="btn btn-link" href="">Điều khoản sử dụng</a>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Contact</h4>
+                                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Hoà Lạc, Thạch Thất, Hà Nội, Hanoi, Vietnam</p>
+                                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>096 191 33 13</p>
+                                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>shopneke@gmail.com</p>
+                                    <div class="d-flex pt-2">
+                                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Opening</h4>
+                                    <h5 class="text-light fw-normal">Thứ 2 - Thứ 7</h5>
+                                    <p>09:00 - 21:00</p>
+                                    <h5 class="text-light fw-normal">Chủ Nhật</h5>
+                                    <p>10:00 - 20:00</p>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Nến Kể</h4>
+                                    <p>Thắp sáng khoảnh khắc, lưu giữ kỷ niệm.</p>
+                                    <div class="position-relative mx-auto" style="max-width: 400px;">
+                                        <input class="form-control border-primary w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="container">
+                            <div class="copyright">
+                                <div class="row">
+                                    <p>Đăng ký để nhận khuyến mãi và bộ sưu tập nến mới nhất.</p>
+
+                                    <!--/*** This template is free as long as you keep the footer author?s credit link/attribution link/backlink. If you'd like to use the template without the footer author?s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                                    <p style="color:chocolate">Thiết kế bởi NẾN KỂ TEAM </p>
+                                </div>
+                                <div class="col-md-6 text-center text-md-end">
+                                    <div class="footer-menu">
+                                        <a href="">Home</a>
+                                        <a href="">Cookies</a>
+                                        <a href="">Help</a>
+                                        <a href="">FQAs</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/lib/wow/wow.min.js"></script>
+    <script src="/lib/easing/easing.min.js"></script>
+    <script src="/lib/waypoints/waypoints.min.js"></script>
+    <script src="/lib/counterup/counterup.min.js"></script>
+    <script src="/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="/lib/tempusdominus/js/moment.min.js"></script>
+    <script src="/lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script>new WOW().init()</script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
+

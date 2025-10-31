@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Management All";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">📊 Quản lý toàn bộ hệ thống</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="fas fa-tags fa-3x text-warning mb-3"></i>
+                    <h5>Danh mục (Category)</h5>
+                    <p>Quản lý các loại sản phẩm</p>
+                    <a asp-controller="Admin" asp-action="ManageCategories" class="btn btn-outline-warning">Xem</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="fas fa-box fa-3x text-success mb-3"></i>
+                    <h5>Sản phẩm (Product)</h5>
+                    <p>Quản lý danh sách sản phẩm</p>
+                    <a asp-controller="Admin" asp-action="ManageProducts" class="btn btn-outline-success">Xem</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-3x text-info mb-3"></i>
+                    <h5>Người dùng (User)</h5>
+                    <p>Quản lý tài khoản người dùng</p>
+                    <a asp-controller="Admin" asp-action="ManageUsers" class="btn btn-outline-info">Xem</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary w-100 mt-2">← Quay lại</a> 

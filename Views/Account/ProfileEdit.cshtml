@@ -1,0 +1,61 @@
+﻿@model UI_EXE.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa hồ sơ";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12 col-md-6 mx-auto">
+            <div class="card shadow-sm border-0">
+                <div class="card-header text-white" style="background-color: #F9812D;">
+                    <h5 class="mb-0">✏️ Chỉnh sửa thông tin cá nhân</h5>
+                </div>
+                @if (TempData["Warning"] != null)
+                {
+                    <div class="alert alert-warning text-center">
+                        @TempData["Warning"]
+                    </div>
+                }
+
+                <div class="card-body p-4">
+                    <form asp-action="ProfileEdit" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Họ và tên</label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input asp-for="Email" class="form-control" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Số điện thoại</label>
+                            <input asp-for="PhoneNumber" class="form-control" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Địa chỉ</label>
+                            <input asp-for="Address" class="form-control" />
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn w-100 mt-3" style="background-color: #F9812D;">💾 Lưu thay đổi</button>
+                        <a asp-action="Profile" class="btn btn-outline-secondary w-100 mt-2">← Quay lại</a>
+                    </form>
+                </div>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success mt-3">@TempData["Success"]</div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,74 @@
+﻿@model IEnumerable<UI_EXE.Models.Product>
+@{
+    var categories = ViewBag.Categories as List<UI_EXE.Models.Category>;
+}
+
+<div class="container mt-5">
+    <h3 class="text-center text-success mb-4">🛒 Quản lý Sản phẩm</h3>
+
+    <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addProductModal">
+        <i class="fas fa-plus"></i> Thêm sản phẩm
+    </button>
+
+    <table class="table table-bordered align-middle text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Tồn kho</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ProductID</td>
+                    <td>@p.Name</td>
+                    <td>@p.Category?.CategoryName</td>
+                    <td>@p.Price.ToString("N0") đ</td>
+                    <td>@p.StockQuantity</td>
+                    <td>
+                        <form asp-action="DeleteProduct" method="post" style="display:inline">
+                            <input type="hidden" name="id" value="@p.ProductID" />
+                            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal thêm sản phẩm -->
+<div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form asp-action="AddProduct" method="post" enctype="multipart/form-data" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm sản phẩm mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input name="Name" class="form-control mb-2" placeholder="Tên sản phẩm" required />
+                <input name="Price" class="form-control mb-2" type="number" placeholder="Giá" required />
+                <input name="StockQuantity" class="form-control mb-2" type="number" placeholder="Số lượng" required />
+                <textarea name="Description" class="form-control mb-2" placeholder="Mô tả"></textarea>
+                <select name="CategoryID" class="form-select mb-2">
+                    <option value="">-- Chọn danh mục --</option>
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.CategoryID">@c.CategoryName</option>
+                    }
+                </select>
+                <input type="file" name="imageFile" class="form-control" />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button class="btn btn-success" type="submit">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+<a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary w-100 mt-2">← Quay lại</a> 
